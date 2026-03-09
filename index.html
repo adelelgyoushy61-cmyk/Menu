@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Coffee Club | Mobile Optimized</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="intro-screen">
+        <div class="text-center px-6">
+            <div class="logo-text">COFFEE CLUB</div>
+            <div class="h-0.5 w-32 bg-gray-800 mx-auto mt-4 rounded-full overflow-hidden">
+                <div id="progress" class="h-full bg-orange-500 w-0 transition-all duration-[1500ms]"></div>
+            </div>
+        </div>
+    </div>
+
+    <header class="pt-12 pb-6 text-center container mx-auto px-4">
+        <h1 class="text-4xl md:text-7xl font-black tracking-tighter mb-2 italic">COFFEE CLUB</h1>
+        <p class="text-gray-500 text-xs md:text-sm uppercase tracking-[0.3em]">Premium Selection</p>
+    </header>
+
+    <nav class="sticky-nav py-3 mb-6">
+        <div class="container mx-auto flex justify-center gap-2 px-2">
+            <button onclick="filter('all', this)" class="filter-btn active">الكل</button>
+            <button onclick="filter('hot', this)" class="filter-btn">ساخن 🔥</button>
+            <button onclick="filter('cold', this)" class="filter-btn">بارد ❄️</button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-3 pb-20">
+        <div id="menu-grid">
+            <!-- Items injected via JS -->
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" onclick="closeModal()">
+        <div class="bg-[#0f141f] w-full max-w-2xl rounded-[32px] overflow-hidden flex flex-col md:flex-row shadow-2xl" onclick="event.stopPropagation()">
+            <div class="md:w-5/12 h-56 md:h-auto">
+                <img id="m-img" class="w-full h-full object-cover" src="" alt="صورة المشروب">
+            </div>
+            <div class="md:w-7/12 p-6 md:p-10">
+                <h2 id="m-title" class="text-3xl font-black mb-1"></h2>
+                <div id="m-price" class="text-xl text-orange-500 font-bold mb-6"></div>
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-[10px] text-gray-500 font-bold uppercase block mb-1">المكونات</span>
+                        <p id="m-ing" class="text-sm text-gray-300"></p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-gray-500 font-bold uppercase block mb-1">الفوائد</span>
+                        <p id="m-ben" class="text-sm text-gray-300"></p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="mt-8 w-full py-3 bg-white text-black font-bold rounded-xl active:scale-95 transition-transform">رجوع</button>
+            </div>
+        </div>
+    </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
